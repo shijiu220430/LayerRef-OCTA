@@ -101,16 +101,3 @@ python predict.py \
   --dinov3_repo "$DINOV3_REPO"
 ```
 
-
-## Citation
-
-If you find this repository helpful, please cite our paper (BibTeX to be updated upon publication):
-
-```bibtex
-@article{layerref_octa,
-  title   = {LayerRef-OCTA: Depth-Specific Representation Learning for Retinal Vessel Segmentation},
-  author  = {Anonymous Authors},
-  journal = {IEEE Transactions on Medical Imaging},
-  year    = {2026}
-}
-```
