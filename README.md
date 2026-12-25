@@ -29,17 +29,6 @@ Supplementary multi-dataset visualization (complementing the 10-page manuscript)
 
 ---
 
-## Main Quantitative Results
-
-Summary of **LayerRef-OCTA** performance across the three evaluation cohorts (pooled metrics, %):
-
-| Cohort | mIoU | mDice | clDice | Cap Dice | AV Dice | FAZ Dice |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| OCTA-500 6M (100 test) | **79.15** | **88.20** | **86.68** | **80.91** | **88.79** | **91.27** |
-| Dataset A (held-out) | **75.34** | **85.58** | **86.72** | **78.42** | **85.61** | **95.48** |
-| Dataset B (external) | **84.48** | **91.52** | **90.24** | **87.13** | **92.48** | **91.99** |
-
----
 
 ## Requirements
 
@@ -112,21 +101,6 @@ python predict.py \
   --dinov3_repo "$DINOV3_REPO"
 ```
 
-## Code-to-Paper Mapping (Section III)
-
-| Module / Function | Paper Symbol / Section |
-| :--- | :--- |
-| `DINOv3Encoder` | Frozen backbone $\mathcal{E}_{\mathrm{DINO}}$ |
-| `SharedAdapter`, `SpecificAdapter` | $E_s$, $E_p$ (Eq. 1) |
-| `CrossLayerPredictor`, `ReconDecoder`, `SlabClassifier` | $\psi$, $r$, $\phi$ (Eqs. 4–5; discarded in Stage 3) |
-| `align_loss`, `pred_loss`, `var_reg`, `stage1_loss` | $\mathcal{J}_{\mathrm{align}}$, $\mathcal{J}_{\mathrm{pred}}$, $\mathcal{R}_{\mathrm{var}}$ (Eqs. 2–4) |
-| `recon_loss`, `slab_ce_loss`, `orth_reg`, `div_reg`, `stage2_loss` | $\mathcal{D}_{\mathrm{rec}}$, $\mathcal{H}_{\mathrm{slab}}$, $\Omega_{\mathrm{orth}}$, $\Omega_{\mathrm{div}}$ (Eqs. 5–7) |
-| `SegAdapter` | Seg Adapter (Eq. 8) |
-| `MultiScaleGuidance` | MSG (Eq. 9) |
-| `AdaptiveLayerFusion` | ALF (Eq. 10) |
-| `CrossAttnFusion`, `EarlyDecoderFusion` | $25\times25$ cross-attention & $50\times50$ EDF |
-| `dice_loss`, `gate_reg`, `stage3_loss` | $\mathcal{L}_{\mathrm{Dice}}$, $\Omega_{\mathrm{gate}}$, $\mathcal{L}_{\mathrm{s3}}$ (Eq. 11) |
-| `LayerRefOCTA` | Full Stage 3 segmentation network (97.27M total / 10.56M trainable) |
 
 ## Citation
 
